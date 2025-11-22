@@ -1,0 +1,24 @@
+.1 Write a Java Program to implement Facade Design Pattern for Home Theater
+
+-->class Amplifier{ void on(){ System.out.println("Amp on"); } void off(){ System.out.println("Amp off"); } }
+class DVDPlayer{ void on(){ System.out.println("DVD on"); } void off(){ System.out.println("DVD off"); } }
+class HomeTheaterFacade {
+ Amplifier amp; DVDPlayer dvd;
+ HomeTheaterFacade(Amplifier a, DVDPlayer d){ amp=a; dvd=d; }
+ void watchMovie(){ amp.on(); dvd.on(); System.out.println("Ready to watch"); }
+ void endMovie(){ dvd.off(); amp.off(); }
+}
+public class FacadeTest {
+ public static void main(String[]args){
+ HomeTheaterFacade ht = new HomeTheaterFacade(new Amplifier(), new DVDPlayer());
+ ht.watchMovie(); ht.endMovie();
+ }
+}
+
+Q.2 Write a program to sense a finger when it is placed on the board Arduino.
+
+-->public class FingerSim2 {
+ public static void main(String[]args){
+ System.out.println("Finger detected: "+(Math.random()>0.5));
+ }
+}

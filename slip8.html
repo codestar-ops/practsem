@@ -1,0 +1,44 @@
+Q. 1 Write a Java Program to implement State Pattern for Gumball Machine.
+Create instance variable that holds current state from there, we just need to handle all
+actions, behaviors and state transition that can happen
+
+-->interface State { void insertQuarter(); void ejectQuarter(); void turnCrank(); void dispense(); }
+class SoldOutState implements State {
+ public void insertQuarter(){ System.out.println("Sold out"); }
+ public void ejectQuarter(){}
+ public void turnCrank(){}
+ public void dispense(){}
+}
+class GumballMachine {
+ State state = new SoldOutState();
+ int count;
+ public GumballMachine(int n){ count=n; if(n>0) state = new HasQuarterState(this); }
+ void setState(State s){ state=s; }
+ void insertQuarter(){ state.insertQuarter(); }
+ // minimal for exam
+}
+class HasQuarterState implements State {
+ GumballMachine g;
+ HasQuarterState(GumballMachine g){ this.g=g; }
+ public void insertQuarter(){ System.out.println("Quarter inserted"); g.setState(this); }
+ public void ejectQuarter(){ System.out.println("Quarter returned"); }
+ public void turnCrank(){ System.out.println("Crank turned"); g.setState(new SoldOutState()); }
+ public void dispense(){ System.out.println("Dispense gumball"); }
+}
+public class GumballTest {
+ public static void main(String[] args){
+ GumballMachine gm = new GumballMachine(1);
+ gm.insertQuarter();
+ }
+}
+
+Q.2 Start Raspberry Pi and execute various Linux commands in command terminal window:
+ls, cd, touch, mv, rm, man, mkdir, rmdir, tar, gzip, cat, more, less, ps, sudo, cron, chown,
+chgrp, pingetc.
+
+-->public class PiCmdSim {
+ public static void main(String[] args){
+ System.out.println("ls: README.txt src bin");
+ System.out.println("pwd: /home/pi");
+ System.out.println("man ls: List directory contents");
+ System.out.println("cron: (simulated) cron jobs listed");

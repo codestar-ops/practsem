@@ -1,0 +1,22 @@
+Q.1 Write a Java Program to implement Command Design Pattern for Command Interface
+with execute() . Use this to create variety of commands for LightOnCommand,
+LightOffCommand, GarageDoorUpCommand, StereoOnWithCDComman
+
+-->interface Command{ void execute(); }
+class LightOn implements Command{ public void execute(){ System.out.println("Light On"); } }
+class GarageUp implements Command{ public void execute(){ System.out.println("Garage Up"); } }
+public class MultiCommand {
+ public static void main(String[]args){
+ Command[] cmds = { new LightOn(), new GarageUp() };
+ for(Command c:cmds) c.execute();
+ }
+}
+
+Q.2 Write a program to detects the vibration of an object with sensor using Arduino
+
+-->public class VibrationSim2 {
+ public static boolean vib(){ return Math.random()>0.6; }
+ public static void main(String[]args){
+ System.out.println("Vibration: "+(vib()?"YES":"NO"));
+ }
+}

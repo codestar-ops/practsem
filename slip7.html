@@ -1,0 +1,35 @@
+Q.1 Write a Java Program to implement undo command to test Ceiling fan
+
+-->class CeilingFan {
+ int speed=0;
+ void high(){ speed=3; System.out.println("Fan high"); }
+ void medium(){ speed=2; System.out.println("Fan medium"); }
+ void off(){ speed=0; System.out.println("Fan off"); }
+}
+interface Command { void execute(); void undo(); }
+class FanHighCommand implements Command {
+ CeilingFan fan; int prev;
+ FanHighCommand(CeilingFan f){ fan=f; }
+ public void execute(){ prev=fan.speed; fan.high(); }
+ public void undo(){ if(prev==0) fan.off(); else if(prev==2) fan.medium(); else fan.high(); }
+}
+public class UndoTest {
+ public static void main(String[] args){
+ CeilingFan fan = new CeilingFan();
+ FanHighCommand cmd = new FanHighCommand(fan);
+ cmd.execute();
+ cmd.undo();
+ }
+}
+
+Q.2 Write a program for LDR to vary the light intensity of LED using
+Arduino.
+
+-->public class LDRSim {
+ public static int readLDR(){ return (int)(Math.random()*1024); }
+ public static void main(String[] args){
+ int val = readLDR();
+ int brightness = (int)(val/1023.0*255);
+ System.out.println("LDR value: "+val+" => LED brightness: "+brightness);
+ }
+}

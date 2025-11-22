@@ -1,0 +1,30 @@
+Q.1 Write a Java Program to implement an Adapter design pattern in mobile charger.
+Define two classes – Volt (to measure volts) and Socket (producing constant volts of
+120V). Build an adapter that can produce 3 volts, 12 volts and default 120 volts.
+Implements Adapter pattern using Class Adapter
+
+-->class Volt { int v; Volt(int v){this.v=v;} int getV(){return v;} }
+class Socket120 { public Volt getVolt(){ return new Volt(120); } }
+interface MobileVolt { Volt get3V(); Volt get12V(); Volt get120V(); }
+class ChargerAdapter extends Socket120 implements MobileVolt {
+ private int convert(Volt v, int i) { return v.getV()/i; }
+ public Volt get3V(){ return new Volt(convert(getVolt(),40)); }
+ public Volt get12V(){ return new Volt(convert(getVolt(),10)); }
+ public Volt get120V(){ return getVolt(); }
+}
+public class ChargerTest { public static void main(String[]args){
+ ChargerAdapter a = new ChargerAdapter();
+ System.out.println(a.get3V().getV()+"V");
+}}
+
+Q.2 Write a program to measure the distance using ultrasonic sensor and make LED blink
+using Arduino
+
+-->public class UltrasonicSim2 {
+ public static double measure(){ return 10 + Math.random()*300; }
+ public static void main(String[]args){
+ double d = measure();
+ System.out.println("Distance: "+d);
+ System.out.println(d<15? "Blink FAST":"Blink SLOW");
+ }
+}

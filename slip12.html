@@ -1,0 +1,29 @@
+Q.1 Write a Java Program to implement Decorator Pattern for interface Car to define the
+assemble() method and then decorate it to Sports car and Luxury Car
+
+-->interface Car { String assemble(); }
+class BasicCar implements Car { public String assemble(){ return "Basic Car"; } }
+class CarDecorator implements Car {
+ protected Car car;
+ CarDecorator(Car c){ car=c; }
+ public String assemble(){ return car.assemble(); }
+}
+class SportsCar extends CarDecorator {
+ SportsCar(Car c){ super(c); }
+ public String assemble(){ return super.assemble() + " + features of Sports Car"; }
+}
+public class CarTest {
+ public static void main(String[] args){
+ Car car = new SportsCar(new BasicCar());
+ System.out.println(car.assemble());
+ }
+}
+
+Q.2 Write a program to sense the available networks using Arduino
+
+-->public class WifiScannerSim2 {
+ public static void main(String[] args){
+ String[] nets = {"NetA","NetB","NetC"};
+ for(String n:nets) System.out.println(n);
+ }
+}

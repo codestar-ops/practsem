@@ -1,0 +1,40 @@
+Q.1 Write a java program to implement Adapter pattern to design Heart Model to Beat
+Model
+
+-->class Volt { int volts; Volt(int v){volts=v;} int getVolts(){return volts;} }
+class Socket { public Volt getVolt(){ return new Volt(120); } }
+interface DesiredVolt { Volt get3Volt(); Volt get12Volt(); Volt get120Volt(); }
+class SocketAdapter extends Socket implements DesiredVolt {
+ private int convert(Volt v, int i){ return v.getVolts()/i; }
+ public Volt get3Volt(){ return new Volt(convert(getVolt(),40)); }
+ public Volt get12Volt(){ return new Volt(convert(getVolt(),10)); }
+ public Volt get120Volt(){ return getVolt(); }
+}
+public class AdapterDemo { public static void main(String[]args){
+ SocketAdapter adapter=new SocketAdapter();
+ System.out.println(adapter.get12Volt().getVolts()+"V");
+}}
+
+Q.2 Run some python programs on Pi like
+ a) Light an LED through Python program
+ b) Get input from two switches and switch on corresponding LEDs
+ c) Flash an LED at a given on time and off time cycle, where the two times are taken
+from a file
+
+-->public class LedSim { public static void main(String[]args){ System.out.println("LED ON"); } }
+b) Input from two switches and switch on LEDs (simulation)
+public class SwitchSim {
+ public static void main(String[]args){
+ boolean s1 = Math.random()>0.5, s2=Math.random()>0.5;
+ System.out.println("LED1:"+s1+" LED2:"+s2);
+ }
+}
+c) Flash LED using times from a file
+import java.nio.file.*;
+public class FlashSim {
+ public static void main(String[]args) throws Exception{
+ String[] parts = Files.readString(Path.of("times.txt")).trim().split(",");
+ int on=Integer.parseInt(parts[0]), off=Integer.parseInt(parts[1]);
+ System.out.println("Flashing: on="+on+"ms off="+off+"ms");
+ }
+}

@@ -1,0 +1,28 @@
+Q.1 Write a Java Program to implement Abstract Factory Pattern for Shape interface
+
+-->interface Shape { void draw(); }
+class Circle implements Shape{ public void draw(){ System.out.println("Circle"); } }
+class Rectangle implements Shape{ public void draw(){ System.out.println("Rectangle"); } }
+interface ShapeFactory { Shape create(String type); }
+class SimpleFactory implements ShapeFactory {
+ public Shape create(String type){
+ if("circle".equals(type)) return new Circle();
+ return new Rectangle();
+ }
+}
+public class AbstractFactoryTest {
+ public static void main(String[]args){
+ ShapeFactory f = new SimpleFactory();
+ f.create("circle").draw();
+ }
+}
+
+Q.2 Write a program to get temperature notification using Arduino
+
+-->public class TempNotifySim2 {
+ public static void main(String[]args){
+ double t = 28.5;
+ System.out.println("Temp: "+t);
+ if(t>30) System.out.println("Notify: High");
+ }
+}

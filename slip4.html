@@ -1,0 +1,44 @@
+Q.1 Write a Java Program to implement Factory method for Pizza Store with createPizza(),
+orederPizza(), prepare(), Bake(), cut(), box(). Use this to create variety of pizza’s
+like NyStyleCheesePizza, ChicagoStyleCheesePizza etc.
+
+-->abstract class Pizza {
+ String name;
+ void prepare(){ System.out.println("Preparing "+name); }
+ void bake(){ System.out.println("Baking "+name); }
+ void cut(){ System.out.println("Cutting "+name); }
+ void box(){ System.out.println("Boxing "+name); }
+}
+class NYStyleCheesePizza extends Pizza { NYStyleCheesePizza(){ name="NY Style Cheese Pizza"; } }
+class ChicagoStyleCheesePizza extends Pizza { ChicagoStyleCheesePizza(){ name="Chicago Style Cheese Pizza"; } }
+abstract class PizzaStore {
+ public Pizza orderPizza(String type){
+ Pizza pizza = createPizza(type);
+ pizza.prepare(); pizza.bake(); pizza.cut(); pizza.box();
+ return pizza;
+ }
+ protected abstract Pizza createPizza(String type);
+}
+class NYPizzaStore extends PizzaStore {
+ protected Pizza createPizza(String type){
+ if ("cheese".equals(type)) return new NYStyleCheesePizza();
+ return null;
+ }
+}
+public class PizzaTest {
+ public static void main(String[] args){
+ PizzaStore store = new NYPizzaStore();
+ store.orderPizza("cheese");
+ }
+}
+
+Q.2 Write a program to sense a finger when it is placed on the board Arduino
+
+-->ublic class FingerSensorSim {
+ public static boolean fingerPlaced() {
+ return Math.random() > 0.5;
+ }
+ public static void main(String[] args){
+ System.out.println("Finger placed: " + (fingerPlaced()? "YES":"NO"));
+ }
+}

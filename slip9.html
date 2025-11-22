@@ -1,0 +1,60 @@
+Q.1 Design simple HR Application using Spring Framework
+
+ -->import java.util.*;
+class Employee { int id; String name; Employee(int i,String n){id=i;name=n;} }
+class HRService { List<Employee> emps = new ArrayList<>(); void add(Employee e){ emps.add(e); } }
+public class HRApp {
+ public static void main(String[] args){
+ HRService hr = new HRService();
+ hr.add(new Employee(1,"Alice"));
+ System.out.println("Employees: " + hr.emps.size());
+ }
+}
+
+Q.2 Write python programs on Pi :
+a) Read your name and print Hello message with name
+b) Read two numbers and print their sum, difference, product and division.
+c) Word and character count of a given string.
+d) Area of a given shape (rectangle, triangle and circle) reading shape and appropriate
+values from standard input. 
+
+-->import java.util.*;
+public class HelloName {
+ public static void main(String[]args){
+ Scanner s=new Scanner(System.in);
+ System.out.print("Enter name: ");
+ String name=s.nextLine();
+ System.out.println("Hello "+name);
+ }
+}
+b) Read two numbers and print operations
+import java.util.*;
+public class BasicOps {
+ public static void main(String[]args){
+ Scanner s=new Scanner(System.in);
+ double a=s.nextDouble(), b=s.nextDouble();
+ System.out.println(a+b);
+ System.out.println(a-b);
+ System.out.println(a*b);
+ if (b!=0) System.out.println(a/b);
+ }
+}
+c) Word and char count
+import java.util.*;
+public class CountWords {
+ public static void main(String[]args){
+ Scanner s=new Scanner(System.in);
+ String line = s.nextLine();
+ String[] words = line.trim().split("\s+");
+ System.out.println("Words: "+words.length+" Chars: "+line.length());
+ }
+}
+d) Area of shapes
+import java.util.*;
+public class AreaCalc {
+ public static void main(String[]args){
+ Scanner s=new Scanner(System.in);
+ String shape = s.next();
+ if(shape.equals("rectangle")) System.out.println(s.nextDouble()*s.nextDouble());
+ }
+}
